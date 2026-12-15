@@ -18,7 +18,7 @@ jobs:
 
       - name: Get latest upstream Caddy release
         id: upstream
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const rel = await github.rest.repos.getLatestRelease({
