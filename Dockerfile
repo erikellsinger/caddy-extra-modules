@@ -5,7 +5,7 @@
 ARG CADDY_VERSION=2.11.9
 
 FROM caddy:${CADDY_VERSION}-builder AS builder
-RUN xcaddy build "v${CADDY_VERSION}" \
+RUN xcaddy build "${CADDY_VERSION}" \
       --with github.com/caddyserver/replace-response \
       --with github.com/mholt/caddy-ratelimit \
       --output /usr/bin/caddy
