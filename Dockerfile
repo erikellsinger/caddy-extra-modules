@@ -8,7 +8,7 @@ FROM caddy:${CADDY_VERSION}-builder AS builder
 RUN xcaddy build "${CADDY_VERSION}" \
       --with github.com/caddyserver/replace-response \
       --with github.com/mholt/caddy-ratelimit \
-      --output /usr/bin/caddy
+      --output /tmp/caddy-custom
 
 FROM caddy:${CADDY_VERSION}
-COPY --from=builder /usr/bin/caddy /usr/bin/caddy
+COPY --from=builder /tmp/caddy-custom /usr/bin/caddy

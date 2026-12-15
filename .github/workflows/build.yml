@@ -57,7 +57,7 @@ jobs:
       - name: Smoke test before push
         run: |
           img="caddy-test:${{ steps.v.outputs.full }}"
-          docker run --rm --entrypoint /usr/bin/caddy "$img" version
+          docker run --rm --security-opt no-new-privileges --cap-drop ALL --entrypoint /usr/bin/caddy "$img" version
           docker run --rm --entrypoint /usr/bin/caddy "$img" list-modules | grep -E "replace_response|rate_limit"
           cat > /tmp/Caddyfile.test <<'EOF'
           {
