@@ -43,7 +43,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build locally for testing
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           platforms: linux/amd64
@@ -79,7 +79,7 @@ jobs:
           docker run --rm --entrypoint /usr/bin/caddy -v /tmp/Caddyfile.test:/etc/caddy/Caddyfile:ro "$img" validate --config /etc/caddy/Caddyfile
 
       - name: Build and push (cache-warm, only after tests pass)
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           platforms: linux/amd64
