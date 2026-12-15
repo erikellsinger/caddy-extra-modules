@@ -1,0 +1,14 @@
+# syntax=docker/dockerfile:1
+# Caddy with extra modules, built from the official upstream builder image.
+# The version is controlled by the VERSION file at the repo root and is
+# bumped automatically by .github/workflows/bump-version.yml.
+ARG CADDY_VERSION=2.11.9
+
+FROM caddy:${CADDY_VERSION}-builder AS builder
+RUN xcaddy build "v${CADDY_VERSION}" \
+      --with github.com/caddyserver/replace-response \
+      --with github.com/mholt/caddy-ratelimit \
+      --output /usr/bin/caddy
+
+FROM caddy:${CADDY_VERSION}
+COPY --from=builder /usr/bin/caddy /usr/bin/caddy
